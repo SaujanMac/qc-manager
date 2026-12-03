@@ -1,0 +1,70 @@
+:root {
+    color-scheme: light;
+    --color-background: #f5f7fa;
+    --color-surface: #ffffff;
+    --color-text: #172033;
+    --color-muted: #64748b;
+    --color-border: #dbe2ea;
+    --color-accent: #2563eb;
+    --font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-background: #0f172a;
+    --color-surface: #1e293b;
+    --color-text: #e2e8f0;
+    --color-muted: #a3afc2;
+    --color-border: #334155;
+    --color-accent: #93c5fd;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+        --color-background: #0f172a;
+        --color-surface: #1e293b;
+        --color-text: #e2e8f0;
+        --color-muted: #a3afc2;
+        --color-border: #334155;
+        --color-accent: #93c5fd;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
