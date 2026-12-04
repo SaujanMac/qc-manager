@@ -18,6 +18,7 @@ class TestCaseFactory extends Factory
     public function definition(): array
     {
         return [
+            'id' => fake()->unique()->bothify('TC-????-####'),
             'name' => fake()->unique()->sentence(3),
             'description' => fake()->paragraph(),
             'reference_id' => fake()->unique()->bothify('REF-####'),

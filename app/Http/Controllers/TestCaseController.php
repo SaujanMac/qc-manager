@@ -6,12 +6,14 @@ use App\Models\TestCase;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TestCaseController extends Controller
 {
     public function index(): View
     {
         $testCases = TestCase::query()
+            ->with('referencedTestCase')
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->paginate(15);
@@ -27,6 +29,7 @@ class TestCaseController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
+            'id' => ['required', 'string', 'max:255', Rule::unique('test_cases')],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'reference_id' => ['nullable', 'string', 'max:255'],
@@ -45,6 +48,8 @@ class TestCaseController extends Controller
 
     public function show(TestCase $testCase): View
     {
+        $testCase->load('referencingTestCases');
+
         return view('test-cases.show', ['testCase' => $testCase]);
     }
 
@@ -56,6 +61,7 @@ class TestCaseController extends Controller
     public function update(Request $request, TestCase $testCase): RedirectResponse
     {
         $validated = $request->validate([
+            'id' => ['required', 'string', 'max:255', Rule::unique('test_cases')->ignore($testCase)],
             'name' => ['sometimes', 'required', 'string', 'max:255'],
             'description' => ['sometimes', 'nullable', 'string'],
             'reference_id' => ['sometimes', 'nullable', 'string', 'max:255'],

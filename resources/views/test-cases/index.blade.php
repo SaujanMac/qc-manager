@@ -29,6 +29,7 @@
                     <caption class="sr-only">Test cases</caption>
                     <thead>
                         <tr>
+                            <th scope="col">ID</th>
                             <th scope="col">Name</th>
                             <th scope="col">Type</th>
                             <th scope="col">Reference ID</th>
@@ -40,12 +41,29 @@
                         @foreach ($testCases as $testCase)
                             <tr>
                                 <td>
+                                    <a class="table-test-id" href="{{ route('test-cases.show', $testCase) }}">
+                                        {{ $testCase->id }}
+                                    </a>
+                                </td>
+                                <td>
                                     <a class="table-title" href="{{ route('test-cases.show', $testCase) }}">
                                         {{ $testCase->name }}
                                     </a>
                                 </td>
                                 <td>{{ $testCase->test_type }}</td>
-                                <td>{{ $testCase->reference_id ?: '—' }}</td>
+                                <td class="table-reference-id">
+                                    @if ($testCase->reference_id)
+                                        @if ($testCase->referencedTestCase)
+                                            <a class="table-reference-link" href="{{ route('test-cases.show', $testCase->referencedTestCase) }}">
+                                                {{ $testCase->reference_id }}
+                                            </a>
+                                        @else
+                                            {{ $testCase->reference_id }}
+                                        @endif
+                                    @else
+                                        —
+                                    @endif
+                                </td>
                                 <td>{{ $testCase->build_version ?: '—' }}</td>
                                 <td>
                                     <div class="table-actions">

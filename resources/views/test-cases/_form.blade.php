@@ -1,5 +1,21 @@
 <div class="form-grid">
     <div class="form-field">
+        <label class="form-label" for="id">#ID</label>
+        <input
+            class="form-control @error('id') form-control--invalid @enderror"
+            id="id"
+            name="id"
+            type="text"
+            value="{{ old('id', $testCase->getKey()) }}"
+            required
+            @if ($errors->has('id')) aria-invalid="true" aria-describedby="id-error" @endif
+        >
+        @error('id')
+            <p class="form-error" id="id-error">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div class="form-field">
         <label class="form-label" for="name">Name</label>
         <input
             class="form-control @error('name') form-control--invalid @enderror"

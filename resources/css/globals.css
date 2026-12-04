@@ -66,6 +66,12 @@ a {
     color: inherit;
 }
 
+a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+
 button,
 input,
 select,

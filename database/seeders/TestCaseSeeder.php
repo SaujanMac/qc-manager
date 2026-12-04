@@ -13,5 +13,7 @@ class TestCaseSeeder extends Seeder
     public function run(): void
     {
         TestCase::factory()->count(10)->create();
+
+        $this->call(TestCaseReferenceExampleSeeder::class);
     }
 }
