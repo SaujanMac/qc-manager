@@ -71,6 +71,314 @@
     border-color: var(--color-accent);
 }
 
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.page-kicker {
+    margin: 0 0 0.5rem;
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.page-title {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    line-height: 1.15;
+}
+
+.page-description {
+    margin: 0.75rem 0 0;
+    color: var(--color-muted);
+}
+
+.welcome-panel {
+    max-width: 46rem;
+    padding-block: 2rem;
+}
+
+.welcome-panel h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    line-height: 1.1;
+}
+
+.welcome-panel .button {
+    margin-top: 1.5rem;
+}
+
+.button {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button--primary {
+    background: var(--color-accent);
+    color: #ffffff;
+}
+
+:root[data-theme='dark'] .button--primary {
+    color: #0f172a;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .button--primary {
+        color: #0f172a;
+    }
+}
+
+.button--secondary {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.button--danger {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-danger);
+}
+
+.button:hover {
+    filter: brightness(0.96);
+}
+
+.panel,
+.form-panel {
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+}
+
+.panel {
+    overflow: hidden;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th,
+.data-table td {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.875rem 1rem;
+    vertical-align: top;
+}
+
+.data-table th {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.table-title {
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.table-title:hover {
+    color: var(--color-accent);
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    white-space: nowrap;
+}
+
+.text-link {
+    color: var(--color-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.text-link--danger {
+    color: var(--color-danger);
+}
+
+.table-actions button.text-link {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.empty-state {
+    padding: 3rem 1.5rem;
+    color: var(--color-muted);
+    text-align: center;
+}
+
+.empty-state p {
+    margin: 0 0 1rem;
+}
+
+.form-panel {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.form-grid,
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.form-field {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+}
+
+.form-field--full {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.form-label span {
+    color: var(--color-muted);
+    font-weight: 400;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.form-control::placeholder {
+    color: var(--color-muted);
+}
+
+.form-control--textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.form-control--invalid {
+    border-color: var(--color-danger);
+}
+
+.form-error {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: 0.8125rem;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.25rem;
+}
+
+.status-message {
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--color-success);
+    border-radius: 0.5rem;
+    padding: 0.875rem 1rem;
+    background: var(--color-success-background);
+    color: var(--color-success);
+}
+
+.detail-panel {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.detail-item {
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+}
+
+.detail-label {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.detail-value {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--color-border);
+    padding: 1rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+.pagination__actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
 .site-main {
     flex: 1;
     padding-block: 3rem;
@@ -100,5 +408,28 @@
 
     .site-main {
         padding-block: 2rem;
+    }
+
+    .page-header {
+        flex-direction: column;
+    }
+
+    .form-grid,
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field--full {
+        grid-column: auto;
+    }
+
+    .form-panel,
+    .detail-panel {
+        padding: 1rem;
+    }
+
+    .pagination {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }

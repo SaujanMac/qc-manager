@@ -3,23 +3,28 @@
 namespace App\Http\Controllers;
 
 use App\Models\TestCase;
-use Illuminate\Http\JsonResponse;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 
 class TestCaseController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(): View
     {
         $testCases = TestCase::query()
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->paginate(15);
 
-        return response()->json($testCases);
+        return view('test-cases.index', ['testCases' => $testCases]);
     }
 
-    public function store(Request $request): JsonResponse
+    public function create(): View
+    {
+        return view('test-cases.create', ['testCase' => new TestCase]);
+    }
+
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -33,15 +38,22 @@ class TestCaseController extends Controller
 
         $testCase = TestCase::create($validated);
 
-        return response()->json($testCase, 201);
+        return redirect()
+            ->route('test-cases.show', $testCase)
+            ->with('status', 'Test case created.');
     }
 
-    public function show(TestCase $testCase): JsonResponse
+    public function show(TestCase $testCase): View
     {
-        return response()->json($testCase);
+        return view('test-cases.show', ['testCase' => $testCase]);
     }
 
-    public function update(Request $request, TestCase $testCase): JsonResponse
+    public function edit(TestCase $testCase): View
+    {
+        return view('test-cases.edit', ['testCase' => $testCase]);
+    }
+
+    public function update(Request $request, TestCase $testCase): RedirectResponse
     {
         $validated = $request->validate([
             'name' => ['sometimes', 'required', 'string', 'max:255'],
@@ -55,13 +67,17 @@ class TestCaseController extends Controller
 
         $testCase->update($validated);
 
-        return response()->json($testCase);
+        return redirect()
+            ->route('test-cases.show', $testCase)
+            ->with('status', 'Test case updated.');
     }
 
-    public function destroy(TestCase $testCase): Response
+    public function destroy(TestCase $testCase): RedirectResponse
     {
         $testCase->delete();
 
-        return response()->noContent();
+        return redirect()
+            ->route('test-cases.index')
+            ->with('status', 'Test case deleted.');
     }
 }

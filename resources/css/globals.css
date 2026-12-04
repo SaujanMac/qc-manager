@@ -6,6 +6,9 @@
     --color-muted: #64748b;
     --color-border: #dbe2ea;
     --color-accent: #2563eb;
+    --color-danger: #b42318;
+    --color-success: #166534;
+    --color-success-background: #dcfce7;
     --font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -17,6 +20,9 @@
     --color-muted: #a3afc2;
     --color-border: #334155;
     --color-accent: #93c5fd;
+    --color-danger: #fca5a5;
+    --color-success: #86efac;
+    --color-success-background: #14532d;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,6 +34,9 @@
         --color-muted: #a3afc2;
         --color-border: #334155;
         --color-accent: #93c5fd;
+        --color-danger: #fca5a5;
+        --color-success: #86efac;
+        --color-success-background: #14532d;
     }
 }
 
